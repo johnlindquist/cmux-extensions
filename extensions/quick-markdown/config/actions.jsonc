@@ -1,0 +1,15 @@
+{
+  // Adds "Open Markdown File…" to the Command Palette and binds Cmd+'.
+  // The script opens a top-level .md/.markdown file in the cmux Markdown viewer.
+  "open-markdown-file": {
+    "type": "command",
+    "title": "Open Markdown File…",
+    "subtitle": "Pick a markdown file in this folder and open the viewer",
+    "command": "~/.config/cmux/scripts/cmux-markdown-pick.sh",
+    "target": "newTabInCurrentPane",
+    "palette": true,
+    "shortcut": "cmd+'",
+    "keywords": ["markdown", "md", "open", "preview", "viewer", "docs"],
+    "icon": { "type": "symbol", "name": "doc.richtext" }
+  }
+}

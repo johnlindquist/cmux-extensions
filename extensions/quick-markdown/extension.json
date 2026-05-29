@@ -1,0 +1,54 @@
+{
+  "$schema": "https://raw.githubusercontent.com/johnlindquist/cmux-extensions/main/schemas/extension-manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "quick-markdown",
+  "name": "Quick Markdown",
+  "description": "Pick a top-level Markdown file and open it in cmux's Markdown viewer.",
+  "version": "0.1.0",
+  "scripts": [
+    {
+      "source": "scripts/cmux-markdown-pick.sh",
+      "destination": "cmux-markdown-pick.sh",
+      "mode": "0755"
+    }
+  ],
+  "config": {
+    "actions": {
+      "fragment": "config/actions.jsonc",
+      "ids": ["open-markdown-file"]
+    },
+    "shortcuts": {
+      "fragment": null,
+      "bindings": []
+    }
+  },
+  "dependencies": [
+    {
+      "type": "command",
+      "name": "cmux",
+      "required": true,
+      "purpose": "Validate and reload config; open Markdown viewer panels."
+    },
+    {
+      "type": "command",
+      "name": "bash",
+      "required": true,
+      "purpose": "Run the picker script."
+    },
+    {
+      "type": "command",
+      "name": "find",
+      "required": true,
+      "purpose": "Discover top-level Markdown files."
+    },
+    {
+      "type": "command",
+      "name": "fzf",
+      "required": false,
+      "purpose": "Fuzzy picker; falls back to Bash select when missing."
+    }
+  ],
+  "postInstall": ["cmux", "reload-config"],
+  "postUninstall": ["cmux", "reload-config"],
+  "license": "MIT"
+}

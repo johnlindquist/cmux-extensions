@@ -1,0 +1,2 @@
+# id	path	version	aliases	description
+quick-markdown	extensions/quick-markdown	0.1.0	markdown,qm	Pick a top-level Markdown file and open it in the cmux Markdown viewer.
