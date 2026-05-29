@@ -9,27 +9,38 @@
 # cmux.json. Prefers `fzf` for a fuzzy picker; falls back to a numbered
 # menu when fzf is not installed.
 #
-# To share: copy this file + the matching "actions" block in cmux.json.
+# Opens in a NEW PANE to the right of the active pane (it splits its own picker
+# surface out first), so nothing stacks as tabs in the active pane.
 set -euo pipefail
 
-# Collect top-level *.md / *.markdown files in the current directory, sorted.
-# `read -r` keeps spaces in filenames intact (only literal newlines would break,
-# which is vanishingly rare for markdown files).
-files=()
-while IFS= read -r f; do
-  files+=("${f#./}")
-done < <(find . -maxdepth 1 -type f \( -iname '*.md' -o -iname '*.markdown' \) | LC_ALL=C sort)
-
-# Close this picker terminal surface (if we're running inside one) so it does
-# not linger after we're done. cmux injects CMUX_SURFACE_ID into every surface.
+# cmux injects CMUX_SURFACE_ID into every surface; we use it to relocate and
+# clean up this picker surface.
 close_self() {
   if [ -n "${CMUX_SURFACE_ID:-}" ]; then
     cmux close-surface --surface "$CMUX_SURFACE_ID" >/dev/null 2>&1 || true
   fi
 }
 
+# Move this picker surface into a new pane to the RIGHT of the active pane.
+# cmux command-actions can only spawn a new tab in the current pane, so we split
+# ourselves out here to avoid stacking tabs in the active pane.
+move_self_right() {
+  if [ -n "${CMUX_SURFACE_ID:-}" ]; then
+    cmux split-off --surface "$CMUX_SURFACE_ID" right --focus true >/dev/null 2>&1 || true
+  fi
+}
+
+move_self_right
+
+# Collect top-level *.md / *.markdown files in the current directory, sorted.
+files=()
+while IFS= read -r f; do
+  files+=("${f#./}")
+done < <(find . -maxdepth 1 -type f \( -iname '*.md' -o -iname '*.markdown' \) | LC_ALL=C sort)
+
 if [ "${#files[@]}" -eq 0 ]; then
   echo "No markdown files found in $(pwd)"
+  close_self
   exit 0
 fi
 
@@ -53,7 +64,7 @@ if [ -z "${sel:-}" ]; then
 fi
 
 echo "Opening: $sel"
-cmux markdown open "$sel" --focus true
-
-# The viewer is its own panel; dismiss this picker terminal so it doesn't stick around.
+# Open the viewer relative to this (already right-side) picker surface, then
+# dismiss the picker so the viewer is left alone in the right pane.
+cmux markdown open "$sel" --surface "$CMUX_SURFACE_ID" --direction right --focus true
 close_self

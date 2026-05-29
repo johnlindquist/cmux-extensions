@@ -4,7 +4,7 @@
   "id": "edit-markdown",
   "name": "Edit Markdown",
   "description": "Pick a top-level Markdown file and open it for editing in your $EDITOR. Bound to Cmd+Shift+'.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "scripts": [
     {
       "source": "scripts/cmux-markdown-edit.sh",

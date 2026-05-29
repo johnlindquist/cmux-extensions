@@ -4,8 +4,14 @@
   "id": "lazygit",
   "name": "lazygit",
   "description": "Open lazygit (terminal git UI) in a new tab. Binds Cmd+G and frees it from Find Next.",
-  "version": "0.1.0",
-  "scripts": [],
+  "version": "0.2.0",
+  "scripts": [
+    {
+      "source": "scripts/cmux-lazygit.sh",
+      "destination": "cmux-lazygit.sh",
+      "mode": "0755"
+    }
+  ],
   "config": {
     "actions": {
       "fragment": "config/actions.jsonc",

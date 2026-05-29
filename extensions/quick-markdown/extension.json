@@ -4,7 +4,7 @@
   "id": "quick-markdown",
   "name": "Quick Markdown",
   "description": "Pick a top-level Markdown file and open it in cmux's Markdown viewer.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "scripts": [
     {
       "source": "scripts/cmux-markdown-pick.sh",

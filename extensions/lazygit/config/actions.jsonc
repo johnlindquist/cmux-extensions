@@ -6,7 +6,7 @@
     "type": "command",
     "title": "Open lazygit",
     "subtitle": "Terminal git UI for the current folder",
-    "command": "lazygit",
+    "command": "~/.config/cmux/scripts/cmux-lazygit.sh",
     "target": "newTabInCurrentPane",
     "palette": true,
     "shortcut": "cmd+g",

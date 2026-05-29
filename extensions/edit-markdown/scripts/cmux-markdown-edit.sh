@@ -21,6 +21,17 @@ close_self() {
   fi
 }
 
+# Move this picker surface into a new pane to the RIGHT of the active pane so it
+# never stacks as a tab in the active pane. A terminal editor then runs in this
+# right pane; a GUI editor launches externally and this pane closes.
+move_self_right() {
+  if [ -n "${CMUX_SURFACE_ID:-}" ]; then
+    cmux split-off --surface "$CMUX_SURFACE_ID" right --focus true >/dev/null 2>&1 || true
+  fi
+}
+
+move_self_right
+
 files=()
 while IFS= read -r f; do
   files+=("${f#./}")

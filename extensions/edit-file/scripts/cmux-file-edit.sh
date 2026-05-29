@@ -19,6 +19,16 @@ close_self() {
   fi
 }
 
+# Move this picker surface into a new pane to the RIGHT of the active pane, so
+# the editor opens in a side pane instead of stacking tabs in the active pane.
+move_self_right() {
+  if [ -n "${CMUX_SURFACE_ID:-}" ]; then
+    cmux split-off --surface "$CMUX_SURFACE_ID" right --focus true >/dev/null 2>&1 || true
+  fi
+}
+
+move_self_right
+
 # Top-level regular files (including dotfiles like .env), excluding markdown.
 files=()
 while IFS= read -r f; do
@@ -59,6 +69,7 @@ if [ -z "${sel:-}" ]; then
 fi
 
 echo "Opening: $sel"
-# Opens in cmux's editable in-app editor (text files); Cmd+S saves.
-cmux open "$sel" --focus true
+# Opens in cmux's editable in-app editor (text files) as a tab in THIS (right)
+# pane; Cmd+S saves. Then dismiss the picker so the editor is left alone.
+cmux open "$sel" --surface "$CMUX_SURFACE_ID" --focus true
 close_self
