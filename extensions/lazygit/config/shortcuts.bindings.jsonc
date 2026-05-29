@@ -1,0 +1,6 @@
+{
+  // Free Cmd+G for lazygit by unbinding the built-in "Find Next".
+  // (You can still find-next with Cmd+F then Enter.) Uninstalling this
+  // extension removes this line and Find Next returns to its default Cmd+G.
+  "findNext": "none"
+}

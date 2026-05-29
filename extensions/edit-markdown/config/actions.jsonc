@@ -1,0 +1,16 @@
+{
+  // Adds "Edit Markdown File…" to the Command Palette and binds Cmd+Shift+'.
+  // Pairs with quick-markdown (Cmd+' opens the read-only viewer); this one
+  // opens the picked file for editing in your $EDITOR.
+  "edit-markdown-file": {
+    "type": "command",
+    "title": "Edit Markdown File…",
+    "subtitle": "Pick a markdown file and open it in your editor",
+    "command": "~/.config/cmux/scripts/cmux-markdown-edit.sh",
+    "target": "newTabInCurrentPane",
+    "palette": true,
+    "shortcut": "cmd+shift+'",
+    "keywords": ["markdown", "md", "edit", "editor", "write", "docs"],
+    "icon": { "type": "symbol", "name": "square.and.pencil" }
+  }
+}

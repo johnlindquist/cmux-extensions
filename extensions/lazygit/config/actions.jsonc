@@ -1,0 +1,16 @@
+{
+  // Opens lazygit (https://github.com/jesseduffield/lazygit) in a new terminal
+  // tab in the current pane. Bound to Cmd+G; the extension also unbinds the
+  // default "Find Next" so Cmd+G is free (see shortcuts.bindings.jsonc).
+  "open-lazygit": {
+    "type": "command",
+    "title": "Open lazygit",
+    "subtitle": "Terminal git UI for the current folder",
+    "command": "lazygit",
+    "target": "newTabInCurrentPane",
+    "palette": true,
+    "shortcut": "cmd+g",
+    "keywords": ["git", "lazygit", "commit", "branch", "diff", "stage", "rebase"],
+    "icon": { "type": "symbol", "name": "arrow.triangle.branch" }
+  }
+}

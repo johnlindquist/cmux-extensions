@@ -1,0 +1,36 @@
+{
+  "$schema": "https://raw.githubusercontent.com/johnlindquist/cmux-extensions/main/schemas/extension-manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "lazygit",
+  "name": "lazygit",
+  "description": "Open lazygit (terminal git UI) in a new tab. Binds Cmd+G and frees it from Find Next.",
+  "version": "0.1.0",
+  "scripts": [],
+  "config": {
+    "actions": {
+      "fragment": "config/actions.jsonc",
+      "ids": ["open-lazygit"]
+    },
+    "shortcuts": {
+      "fragment": "config/shortcuts.bindings.jsonc",
+      "bindings": ["findNext"]
+    }
+  },
+  "dependencies": [
+    {
+      "type": "command",
+      "name": "cmux",
+      "required": true,
+      "purpose": "Reload config and host the terminal surface."
+    },
+    {
+      "type": "command",
+      "name": "lazygit",
+      "required": true,
+      "purpose": "The terminal git UI this extension launches (brew install lazygit)."
+    }
+  ],
+  "postInstall": ["cmux", "reload-config"],
+  "postUninstall": ["cmux", "reload-config"],
+  "license": "MIT"
+}

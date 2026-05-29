@@ -1,2 +1,4 @@
 # id	path	version	aliases	description
 quick-markdown	extensions/quick-markdown	0.1.0	markdown,qm	Pick a top-level Markdown file and open it in the cmux Markdown viewer.
+lazygit	extensions/lazygit	0.1.0	git,lg	Open lazygit (terminal git UI) in a new tab; binds Cmd+G.
+edit-markdown	extensions/edit-markdown	0.1.0	edit-md,emd	Pick a top-level Markdown file and edit it in your $EDITOR; binds Cmd+Shift+apostrophe.
