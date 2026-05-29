@@ -3,8 +3,8 @@
   "manifestVersion": 1,
   "id": "edit-file",
   "name": "Edit File",
-  "description": "Pick a top-level file and open it in cmux's built-in editable editor (cmux open).",
-  "version": "0.1.0",
+  "description": "Pick a top-level file and open it in cmux's built-in editable editor (cmux open). Bound to Cmd+E.",
+  "version": "0.2.0",
   "scripts": [
     {
       "source": "scripts/cmux-file-edit.sh",
@@ -18,8 +18,8 @@
       "ids": ["edit-file"]
     },
     "shortcuts": {
-      "fragment": null,
-      "bindings": []
+      "fragment": "config/shortcuts.bindings.jsonc",
+      "bindings": ["useSelectionForFind"]
     }
   },
   "dependencies": [

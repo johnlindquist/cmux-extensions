@@ -1,0 +1,6 @@
+{
+  // Free Cmd+E for "Edit File…" by unbinding the built-in "Use Selection for
+  // Find". Uninstalling this extension removes this line and restores the
+  // default Cmd+E binding.
+  "useSelectionForFind": "none"
+}

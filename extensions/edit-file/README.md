@@ -21,9 +21,13 @@ curl -fsSL https://raw.githubusercontent.com/johnlindquist/cmux-extensions/main/
 ## What it installs
 
 - **Script:** `~/.config/cmux/scripts/cmux-file-edit.sh`
-- **Action** `edit-file` → Command Palette entry **Edit File…**. No default
-  keyboard shortcut — add one in Settings, or set `"shortcut": "..."` in
-  `config/actions.jsonc` before installing.
+- **Action** `edit-file` → Command Palette entry **Edit File…**, bound to **Cmd+E**.
+- **Shortcut change:** unbinds the built-in **Use Selection for Find** (default
+  Cmd+E) so the key is free. Uninstalling restores it.
+
+The file opens with the editor focused (`cmux open … --focus true`), so arrow
+keys and typing work immediately — unlike clicking a file in the Files sidebar,
+which leaves keyboard focus on the explorer.
 
 ## Notes
 
