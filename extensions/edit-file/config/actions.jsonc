@@ -1,0 +1,15 @@
+{
+  // Adds "Edit File…" to the Command Palette. Picks a top-level file and opens
+  // it in cmux's built-in editable editor via `cmux open` (Cmd+S to save).
+  // No default shortcut — bind one in Settings or add "shortcut": "..." here.
+  "edit-file": {
+    "type": "command",
+    "title": "Edit File…",
+    "subtitle": "Pick a file and open it in cmux's editor",
+    "command": "~/.config/cmux/scripts/cmux-file-edit.sh",
+    "target": "newTabInCurrentPane",
+    "palette": true,
+    "keywords": ["edit", "file", "editor", "open", "code", "text"],
+    "icon": { "type": "symbol", "name": "pencil.line" }
+  }
+}

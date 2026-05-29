@@ -1,0 +1,54 @@
+{
+  "$schema": "https://raw.githubusercontent.com/johnlindquist/cmux-extensions/main/schemas/extension-manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "edit-file",
+  "name": "Edit File",
+  "description": "Pick a top-level file and open it in cmux's built-in editable editor (cmux open).",
+  "version": "0.1.0",
+  "scripts": [
+    {
+      "source": "scripts/cmux-file-edit.sh",
+      "destination": "cmux-file-edit.sh",
+      "mode": "0755"
+    }
+  ],
+  "config": {
+    "actions": {
+      "fragment": "config/actions.jsonc",
+      "ids": ["edit-file"]
+    },
+    "shortcuts": {
+      "fragment": null,
+      "bindings": []
+    }
+  },
+  "dependencies": [
+    {
+      "type": "command",
+      "name": "cmux",
+      "required": true,
+      "purpose": "Open files in the in-app editable editor and reload config."
+    },
+    {
+      "type": "command",
+      "name": "bash",
+      "required": true,
+      "purpose": "Run the picker script."
+    },
+    {
+      "type": "command",
+      "name": "find",
+      "required": true,
+      "purpose": "Discover top-level files."
+    },
+    {
+      "type": "command",
+      "name": "fzf",
+      "required": false,
+      "purpose": "Fuzzy picker; falls back to Bash select when missing."
+    }
+  ],
+  "postInstall": ["cmux", "reload-config"],
+  "postUninstall": ["cmux", "reload-config"],
+  "license": "MIT"
+}
